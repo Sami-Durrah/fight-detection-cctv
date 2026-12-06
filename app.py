@@ -14,6 +14,16 @@ DEMO = HERE / "demo" / "demo_input.mp4"
 RES = HERE / "results"
 
 st.set_page_config(page_title="Fight Detection CCTV", layout="wide")
+# Right-to-left layout for the Arabic interface; inputs, code, tables and sliders stay left-to-right
+st.markdown("""<style>
+.stApp, [data-testid="stSidebar"] { direction: rtl; }
+.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp li, .stApp label { text-align: right; }
+.stApp input, .stApp textarea, .stApp code, .stApp pre, .stApp [data-baseweb="select"],
+.stApp [data-testid="stDataFrame"], .stApp [data-testid="stTable"], .stApp [data-testid="stSlider"],
+.stApp [data-testid="stFileUploaderDropzone"], .stApp [data-testid="stVegaLiteChart"], .stApp video { direction: ltr; }
+[data-baseweb="tab-highlight"] { display: none; }
+[data-baseweb="tab"][aria-selected="true"] { box-shadow: inset 0 -2px 0 #ff4b4b; }
+</style>""", unsafe_allow_html=True)
 st.title("كشف القتالات بكاميرات المراقبة")
 st.caption("MobileNetV2 + BiLSTM على فرق الفريمات (الحركة). متدرّب على RWF-2000، وهي مقاطع كاميرات مراقبة حقيقية. "
            "دقة الاختبار 84.0%، وعلى Hockey Fights 96.7%.")
@@ -77,7 +87,7 @@ with tab_try:
             for i, a in enumerate(alerts):
                 with cols[i % len(cols)]:
                     if a.get("snapshot") and Path(a["snapshot"]).exists():
-                        st.image(a["snapshot"], caption=f"الثانية {a['video_time_sec']} | ثقة {a['confidence']:.0%}")
+                        st.image(a["snapshot"], caption=f"الثانية ⁦{a['video_time_sec']}⁩ | ثقة ⁦{a['confidence']:.0%}⁩")
             st.code(json.dumps([{k: v for k, v in a.items() if k != "snapshot"} for a in alerts],
                                ensure_ascii=False, indent=2), language="json")
     else:
