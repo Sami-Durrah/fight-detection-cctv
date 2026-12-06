@@ -1,0 +1,6 @@
+tensorflow>=2.10
+opencv-python
+numpy
+h5py
+pandas
+streamlit
